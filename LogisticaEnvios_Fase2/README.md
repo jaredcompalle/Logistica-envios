@@ -7,11 +7,6 @@ C# · .NET 10 · Windows Forms · Visual Studio 2026.
 - Visual Studio 2026 con la carga *Desarrollo de escritorio con .NET*
 - SDK .NET 10 (Windows)
 
-## Compilar y ejecutar
-1. Abrir `LogisticaEnvios.sln`.
-2. Establecer `LogisticaEnvios` como proyecto de inicio y pulsar F5.
-   (Línea de comandos: `dotnet run --project LogisticaEnvios`.)
-
 ## Estructura
 | Carpeta | Contenido |
 |---|---|
