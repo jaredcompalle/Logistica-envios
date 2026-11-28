@@ -1,0 +1,63 @@
+classDiagram
+  direction TB
+  class IListaEnlazada~T~ {
+    <<interface>>
+    +Cantidad int
+    +EstaVacia bool
+    +AgregarAlInicio(T)
+    +AgregarAlFinal(T)
+    +Eliminar(Predicate) bool
+    +Buscar(Predicate) T
+    +Limpiar()
+  }
+  class ListaEnlazada~T~
+  class NodoEnlazado~T~ {
+    +Dato T
+    +Siguiente NodoEnlazado
+  }
+  class ICola~T~ {
+    <<interface>>
+    +Encolar(T)
+    +Desencolar() T
+    +VerFrente() T
+    +Recorrer() IEnumerable
+  }
+  class ColaEnlazada~T~
+  class IBufferRecepcion~T~ {
+    <<interface>>
+    +Nombre string
+    +Capacidad int?
+    +EstaLleno bool
+    +MemoriaEstimadaBytes long
+  }
+  class BufferEstatico~T~ {
+    -T[] datos
+    -int frente
+  }
+  class BufferDinamico~T~
+  class ModeloMemoria {
+    <<static>>
+    +Estatico(int) long
+    +Dinamico(int) long
+  }
+  class IPila~T~ {
+    <<interface>>
+    +Apilar(T)
+    +Desapilar() T
+    +VerCima() T
+  }
+  class IColaPrioridad~T~ {
+    <<interface>>
+    +Encolar(T, int)
+    +Desencolar() T
+  }
+  IListaEnlazada <|.. ListaEnlazada
+  ListaEnlazada o-- NodoEnlazado : cabeza y cola
+  ICola <|.. ColaEnlazada
+  ColaEnlazada o-- NodoEnlazado
+  ICola <|-- IBufferRecepcion
+  IBufferRecepcion <|.. BufferEstatico
+  IBufferRecepcion <|.. BufferDinamico
+  BufferDinamico *-- ColaEnlazada
+  BufferEstatico ..> ModeloMemoria
+  BufferDinamico ..> ModeloMemoria

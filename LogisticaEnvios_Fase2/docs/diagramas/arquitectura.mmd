@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph PRES["Presentacion (UI)"]
+    MF["MainForm (Windows Forms)"]
+  end
+  subgraph SERV["Servicios"]
+    RL["RedLogistica"]
+    FL["Flota"]
+  end
+  subgraph CONT["Contratos (interfaces abstractas)"]
+    IR["IRedLogistica"]
+    IF["IFlota"]
+    IRO["IRutaOptima - Fase 5"]
+    IIG["IIndiceGuias - Fase 4"]
+    IAO["IAlgoritmoOrdenamiento - Fase 6"]
+    IOR["IOperacionReversible - Fase 3"]
+  end
+  subgraph MOD["Modelos (entidades del dominio)"]
+    A["A: NodoDistribucion, AristaConexion, Vehiculo"]
+    B["B: Paquete, Cliente, Pedido"]
+  end
+  subgraph EST["Estructuras (TDAs genericos desde cero)"]
+    LE["ListaEnlazada, ColaEnlazada, NodoEnlazado"]
+    BU["BufferEstatico, BufferDinamico, ModeloMemoria"]
+    IP["IPila, IColaPrioridad - Fase 3"]
+  end
+  MF --> SERV
+  MF --> CONT
+  MF --> MOD
+  MF --> EST
+  SERV --> CONT
+  SERV --> MOD
+  SERV --> EST
+  CONT --> MOD
+  CONT --> EST
+  MOD --> EST

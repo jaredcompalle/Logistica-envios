@@ -1,0 +1,77 @@
+classDiagram
+  direction LR
+  class PrioridadEnvio {
+    <<enumeration>>
+    Estandar
+    Express
+  }
+  class EstadoPaquete {
+    <<enumeration>>
+    Recibido
+    EnAlmacen
+    EnRuta
+    Entregado
+    Devuelto
+  }
+  class EstadoPedido {
+    <<enumeration>>
+    Creado
+    EnDespacho
+    Completado
+    Cancelado
+  }
+  class Paquete {
+    +Guia string
+    +PesoKg double
+    +CodigoPostal string
+    +Prioridad PrioridadEnvio
+    +IdNodoDestino int
+    +Estado EstadoPaquete
+    +CambiarEstado(EstadoPaquete)
+  }
+  class Cliente {
+    +Id int
+    +Nombre string
+    +Telefono string
+    +Direccion string
+    +CodigoPostal string
+  }
+  class Pedido {
+    +Id int
+    +Cliente Cliente
+    +Fecha DateTime
+    +Estado EstadoPedido
+    +Paquetes ListaEnlazada~Paquete~
+    +PesoTotalKg double
+    +Prioridad PrioridadEnvio
+    +AgregarPaquete(Paquete)
+    +CambiarEstado(EstadoPedido)
+  }
+  class IBufferRecepcion~Paquete~ {
+    <<interface>>
+    +Capacidad int?
+    +MemoriaEstimadaBytes long
+  }
+  class BufferEstatico~Paquete~
+  class BufferDinamico~Paquete~
+  class IIndiceGuias~T~ {
+    <<interface>>
+    +Insertar(string, T)
+    +Eliminar(string) bool
+    +Buscar(string) T
+  }
+  class IOperacionReversible {
+    <<interface>>
+    +Descripcion string
+    +Revertir()
+  }
+  Paquete --> PrioridadEnvio
+  Paquete --> EstadoPaquete
+  Pedido --> EstadoPedido
+  Cliente "1" <-- "0..*" Pedido : solicita
+  Pedido "1" o-- "1..*" Paquete : contiene
+  IBufferRecepcion <|.. BufferEstatico
+  IBufferRecepcion <|.. BufferDinamico
+  IBufferRecepcion ..> Paquete : almacena
+  IIndiceGuias ..> Paquete : Fase 4
+  IOperacionReversible ..> Pedido : Fase 3

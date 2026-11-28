@@ -1,0 +1,63 @@
+classDiagram
+  direction LR
+  class TipoNodo {
+    <<enumeration>>
+    AlmacenCentral
+    CentroAcopio
+    Domicilio
+  }
+  class TipoVehiculo {
+    <<enumeration>>
+    Motocicleta
+    Camioneta
+    Camion
+  }
+  class NodoDistribucion {
+    +Id int
+    +Nombre string
+    +Tipo TipoNodo
+    +Aristas ListaEnlazada~AristaConexion~
+    +AgregarArista(AristaConexion)
+  }
+  class AristaConexion {
+    +Origen NodoDistribucion
+    +Destino NodoDistribucion
+    +DistanciaKm double
+    +TiempoMin double
+  }
+  class Vehiculo {
+    +Placa string
+    +Tipo TipoVehiculo
+    +CapacidadKg double
+    +CargaActualKg double
+    +EnServicio bool
+    +Cargar(double)
+    +Descargar(double)
+  }
+  class IRedLogistica {
+    <<interface>>
+    +RegistrarNodo(string, TipoNodo) NodoDistribucion
+    +Conectar(origen, destino, km, min, bidireccional)
+    +BuscarNodo(int) NodoDistribucion
+  }
+  class IFlota {
+    <<interface>>
+    +Registrar(Vehiculo)
+    +BuscarPorPlaca(string) Vehiculo
+    +ObtenerDisponibleConCapacidad(double) Vehiculo
+  }
+  class IRutaOptima {
+    <<interface>>
+    +CalcularRuta(origen, destino, out km)
+  }
+  class RedLogistica
+  class Flota
+  NodoDistribucion --> TipoNodo
+  Vehiculo --> TipoVehiculo
+  NodoDistribucion "1" o-- "0..*" AristaConexion : lista de adyacencia
+  AristaConexion --> NodoDistribucion : origen y destino
+  IRedLogistica <|.. RedLogistica
+  IFlota <|.. Flota
+  RedLogistica o-- NodoDistribucion
+  Flota o-- Vehiculo
+  IRutaOptima ..> NodoDistribucion : Fase 5
